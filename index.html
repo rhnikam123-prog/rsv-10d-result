@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रथम सत्र परीक्षा निकाल - इयत्ता १० वी ड | राजा शिवाजी विद्यालय, बजाजनगर</title>
+  <style>
+    :root {
+      --primary: #1a3c6e;
+      --primary-dark: #102749;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --pass-bg: #dcfce7;
+      --pass-text: #166534;
+      --atkt-bg: #fef3c7;
+      --atkt-text: #92400e;
+      --fail-bg: #fee2e2;
+      --fail-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    .board-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      text-align: center;
+      padding: 18px 14px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .board-header .sub-org {
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .board-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .board-header .exam-title {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 22px auto;
+      padding: 0 14px;
+    }
+
+    .search-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+    }
+
+    .search-card h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 60, 110, 0.12);
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+      flex: 0.45;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .result-card {
+      display: none;
+      background: var(--card);
+      border-radius: 12px;
+      margin-top: 22px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      border: 2px solid var(--primary);
+      overflow: hidden;
+    }
+
+    .marksheet-top {
+      background: #f8fafc;
+      padding: 16px 18px;
+      border-bottom: 2px solid var(--primary);
+      text-align: center;
+    }
+
+    .marksheet-top .school-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .marksheet-top .statement-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .student-info {
+      padding: 14px 18px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .student-info .full-row {
+      grid-column: 1 / -1;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .info-val {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+
+    .congrats-banner {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 16px 4px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.2);
+    }
+
+    .congrats-banner .bouquet-icon {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .congrats-banner .congrats-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 3px;
+    }
+
+    .congrats-banner .congrats-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #78350f;
+    }
+
+    .table-wrap {
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 600;
+      border: 1px solid var(--primary-dark);
+    }
+
+    th:first-child { text-align: left; padding-left: 12px; }
+
+    td {
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    td:first-child {
+      text-align: left;
+      padding-left: 12px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .mark-fail {
+      color: #dc2626;
+      font-weight: 800;
+    }
+
+    .mark-pending {
+      color: #b45309;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    .total-row td {
+      background: #eff6ff !important;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      border-top: 2px solid var(--primary);
+    }
+
+    .result-footer {
+      padding: 16px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pct-box {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    .status-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid #86efac; }
+    .status-atkt { background: var(--atkt-bg); color: var(--atkt-text); border: 1px solid #fcd34d; }
+    .status-fail { background: var(--fail-bg); color: var(--fail-text); border: 1px solid #fca5a5; }
+
+    .note-box {
+      padding: 10px 18px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    .action-bar {
+      padding: 12px 18px 18px;
+      display: flex;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .btn-print {
+      background: #0f766e;
+      color: #fff;
+    }
+
+    @media (max-width: 480px) {
+      .board-header h1 { font-size: 1.15rem; }
+      .student-info { grid-template-columns: 1fr; gap: 8px; }
+      th, td { padding: 8px 5px; font-size: 0.88rem; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .search-card, .action-bar, .board-header { display: none !important; }
+      .result-card { display: block !important; box-shadow: none; margin: 0; border: 2px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="board-header">
+    <div class="sub-org">ऑनलाईन निकाल पोर्टल • इयत्ता १० वी (विभाग: ड)</div>
+    <h1>राजा शिवाजी विद्यालय, बजाजनगर</h1>
+    <div class="exam-title">प्रथम सत्र परीक्षा निकालपत्रक</div>
+  </header>
+
+  <main class="container">
+    <section class="search-card" id="searchSection">
+      <h2>विद्यार्थ्याचा निकाल पहा</h2>
+      <form id="resultForm">
+        <div class="form-group">
+          <label for="rollInput">हजेरी क्रमांक (Roll Number)</label>
+          <input type="number" id="rollInput" placeholder="उदा. 1 ते 57 मधील क्रमांक टाका" min="1" max="57" required />
+        </div>
+
+        <div class="form-group">
+          <label for="motherInput">आईचे नाव (Mother's Name)</label>
+          <input type="text" id="motherInput" placeholder="उदा. शीला किंवा Sheela" required />
+          <div class="hint-text">* मराठीत किंवा इंग्रजीत (English) आईचे पहिले नाव टाकू शकता.</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">निकाल पहा (View Result)</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForm()">रिसेट</button>
+        </div>
+      </form>
+      <div class="error-msg" id="errorBox"></div>
+    </section>
+
+    <section class="result-card" id="resultSection">
+      <div class="marksheet-top">
+        <div class="school-name">राजा शिवाजी विद्यालय, बजाजनगर</div>
+        <div class="statement-title">प्रथम सत्र परीक्षा गुणपत्रक (Statement of Marks)</div>
+      </div>
+
+      <div class="student-info">
+        <div class="full-row">
+          <span class="info-label">विद्यार्थ्याचे पूर्ण नाव (Student Name)</span>
+          <span class="info-val" id="resName">-</span>
+        </div>
+        <div>
+          <span class="info-label">हजेरी क्रमांक (Roll No.)</span>
+          <span class="info-val" id="resRoll">-</span>
+        </div>
+        <div>
+          <span class="info-label">इयत्ता व तुकडी (Class & Div)</span>
+          <span class="info-val">१० वी - ड (10th - D)</span>
+        </div>
+        <div class="full-row">
+          <span class="info-label">आईचे नाव (Mother's Name)</span>
+          <span class="info-val" id="resMother">-</span>
+        </div>
+      </div>
+
+      <div class="congrats-banner" id="congratsBanner">
+        <span class="bouquet-icon" aria-hidden="true">💐🏆💐</span>
+        <div class="congrats-title" id="congratsTitle">हार्दिक अभिनंदन!</div>
+        <div class="congrats-sub" id="congratsSub">प्रथम सत्र परीक्षेत उत्कृष्ट यश संपादन केल्याबद्दल मनःपूर्वक शुभेच्छा!</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>विषय (Subject)</th>
+              <th>कमाल गुण<br>(Max)</th>
+              <th>किमान गुण<br>(Min)</th>
+              <th>प्राप्त गुण<br>(Obtained)</th>
+            </tr>
+          </thead>
+          <tbody id="marksBody"></tbody>
+        </table>
+      </div>
+
+      <div class="result-footer">
+        <div class="pct-box">टक्केवारी (Percentage): <span id="resPct">0%</span></div>
+        <div id="resStatusBadge" class="status-badge">PASS</div>
+      </div>
+
+      <div class="note-box" id="noteBox">
+        * प्रत्येक विषयात उत्तीर्ण होण्यासाठी किमान ३५ गुण आवश्यक आहेत. <br>
+        * Ab. = अनुपस्थित (Absent) | * चिन्हांकित गुण ३५ पेक्षा कमी किंवा अनुपस्थित दर्शवतात.
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-print" onclick="window.print()">प्रिंट / PDF सेव्ह करा</button>
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">दुसरा निकाल पहा</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STUDENTS_DATA = [
+      {"roll":1,"name":"प्रज्वल शीला मधुकर लोणे","mother":"शीला","marathi":53,"hindi":57,"english":39,"maths":38,"science":57,"sst":59,"tech":""},
+      {"roll":2,"name":"शुभम दीपाली सुनील खरात","mother":"दीपाली","marathi":45,"hindi":58,"english":49,"maths":35,"science":46,"sst":49,"tech":""},
+      {"roll":3,"name":"प्रताप जयश्री प्रकाश सोनकांबळे","mother":"जयश्री","marathi":94,"hindi":88,"english":90,"maths":93,"science":96,"sst":92,"tech":"","rank":2},
+      {"roll":4,"name":"गणेश ज्योती सुनील बोर्डे","mother":"ज्योती","marathi":79,"hindi":86,"english":88,"maths":86,"science":94,"sst":"Tech","tech":""},
+      {"roll":5,"name":"विशाल सुनीता रमेश सोनवणे","mother":"सुनीता","marathi":44,"hindi":46,"english":33,"maths":45,"science":73,"sst":48,"tech":""},
+      {"roll":6,"name":"चेतन आशा हनुमंत पाखरे","mother":"आशा","marathi":47,"hindi":54,"english":46,"maths":54,"science":75,"sst":"Tech","tech":""},
+      {"roll":7,"name":"प्रतिक नंदा गोविंदा पिंपळे","mother":"नंदा","marathi":61,"hindi":77,"english":55,"maths":52,"science":81,"sst":62,"tech":""},
+      {"roll":8,"name":"सुजित कविता सुभाष खरात","mother":"कविता","marathi":56,"hindi":58,"english":43,"maths":48,"science":64,"sst":58,"tech":""},
+      {"roll":9,"name":"आयुष अश्विनी विजय ढोक","mother":"अश्विनी","marathi":59,"hindi":69,"english":53,"maths":59,"science":68,"sst":62,"tech":""},
+      {"roll":10,"name":"जगनकुमार दीपाली तानाजी काळे","mother":"दीपाली","marathi":89,"hindi":86,"english":89,"maths":82,"science":96,"sst":93,"tech":""},
+      {"roll":11,"name":"सारंग जयश्री नवनाथ पगार","mother":"जयश्री","marathi":67,"hindi":67,"english":53,"maths":64,"science":91,"sst":63,"tech":""},
+      {"roll":12,"name":"मयूर लताबाई बाबासाहेब रहाटवाड","mother":"लताबाई","marathi":67,"hindi":79,"english":58,"maths":60,"science":71,"sst":"Tech","tech":""},
+      {"roll":13,"name":"आकाश कल्पना ज्ञानेश्वर फून्दे","mother":"कल्पना","marathi":46,"hindi":55,"english":44,"maths":53,"science":51,"sst":59,"tech":""},
+      {"roll":14,"name":"साई अरुणा रघुनाथ सोनवणे","mother":"अरुणा","marathi":11,"hindi":7,"english":32,"maths":29,"science":29,"sst":22,"tech":""},
+      {"roll":15,"name":"शंतनू सिंधू हनमंत सुरनर","mother":"सिंधू","marathi":35,"hindi":30,"english":33,"maths":29,"science":37,"sst":21,"tech":""},
+      {"roll":16,"name":"कार्तिक स्वाती सुरेश डवले","mother":"स्वाती","marathi":92,"hindi":88,"english":84,"maths":97,"science":97,"sst":98,"tech":"","rank":1},
+      {"roll":17,"name":"गणेश जनाबाई बळवंत लाडे","mother":"जनाबाई","marathi":43,"hindi":39,"english":46,"maths":58,"science":70,"sst":65,"tech":""},
+      {"roll":18,"name":"रोहित मनीषा रमेश गाडेकर","mother":"मनीषा","marathi":45,"hindi":53,"english":47,"maths":57,"science":68,"sst":49,"tech":""},
+      {"roll":19,"name":"आशिष अर्चना गजानन कासार","mother":"अर्चना","marathi":47,"hindi":38,"english":45,"maths":52,"science":50,"sst":43,"tech":""},
+      {"roll":20,"name":"अनमोल रेणूका अमृत सूर्यवंशी","mother":"रेणूका","marathi":38,"hindi":20,"english":24,"maths":31,"science":31,"sst":43,"tech":""},
+      {"roll":21,"name":"रोहित सुनीता अजिनाथ म्हस्के","mother":"सुनीता","marathi":59,"hindi":66,"english":73,"maths":45,"science":76,"sst":69,"tech":""},
+      {"roll":22,"name":"प्रतिक उषा ज्ञानेश्वर ससे","mother":"उषा","marathi":81,"hindi":79,"english":87,"maths":75,"science":96,"sst":90,"tech":""},
+      {"roll":23,"name":"यश कांता नारायण खोमणे","mother":"कांता","marathi":88,"hindi":85,"english":88,"maths":84,"science":88,"sst":90,"tech":""},
+      {"roll":24,"name":"स्वराज अलका विठ्ठल पवार","mother":"अलका","marathi":87,"hindi":85,"english":78,"maths":87,"science":95,"sst":95,"tech":""},
+      {"roll":25,"name":"ओंकार वैशाली दत्तू घायवट","mother":"वैशाली","marathi":50,"hindi":59,"english":61,"maths":42,"science":60,"sst":"Tech","tech":""},
+      {"roll":26,"name":"प्रणव वैशाली विठ्ठल सहाणे","mother":"वैशाली","marathi":33,"hindi":46,"english":51,"maths":45,"science":55,"sst":51,"tech":""},
+      {"roll":27,"name":"कृष्णा स्वप्नाली राजु जाधव","mother":"स्वप्नाली","marathi":67,"hindi":65,"english":53,"maths":60,"science":83,"sst":"Tech","tech":""},
+      {"roll":28,"name":"महेश सीमा योगेश जाधव","mother":"सीमा","marathi":71,"hindi":73,"english":57,"maths":68,"science":86,"sst":"Tech","tech":""},
+      {"roll":29,"name":"कुणाल अर्चना अरुण नळे","mother":"अर्चना","marathi":82,"hindi":73,"english":60,"maths":64,"science":42,"sst":"Ab.","tech":""},
+      {"roll":30,"name":"गौरव सुनीता अजिनाथ वाकळे","mother":"सुनीता","marathi":37,"hindi":26,"english":28,"maths":40,"science":74,"sst":"Ab.","tech":""},
+      {"roll":31,"name":"कृष्णा गीता संजय बारगळ","mother":"गीता","marathi":8,"hindi":9,"english":20,"maths":24,"science":21,"sst":12,"tech":""},
+      {"roll":32,"name":"अभिषेक सुरेखा सोमीनाथ राऊत","mother":"सुरेखा","marathi":69,"hindi":55,"english":42,"maths":52,"science":84,"sst":70,"tech":""},
+      {"roll":33,"name":"जुबेर नाजमीन साजिद शेख","mother":"नाजमीन","marathi":63,"hindi":72,"english":49,"maths":60,"science":78,"sst":72,"tech":""},
+      {"roll":34,"name":"उजेर रईसा अनिस शेख","mother":"रईसा","marathi":68,"hindi":79,"english":65,"maths":59,"science":73,"sst":38,"tech":""},
+      {"roll":35,"name":"भक्ती जिजाबाई गजानन कुंभार","mother":"जिजाबाई","marathi":35,"hindi":27,"english":20,"maths":28,"science":29,"sst":43,"tech":""},
+      {"roll":36,"name":"आकांशा आशा व्यंकटी गोठणकर","mother":"आशा","marathi":79,"hindi":78,"english":71,"maths":66,"science":87,"sst":76,"tech":""},
+      {"roll":37,"name":"श्रावणी अनिता अन्सीराम पांचाळ","mother":"अनिता","marathi":69,"hindi":67,"english":67,"maths":49,"science":79,"sst":67,"tech":""},
+      {"roll":38,"name":"साक्षी सुनीता प्रफ्फूल चौधरी","mother":"सुनीता","marathi":88,"hindi":78,"english":83,"maths":71,"science":95,"sst":87,"tech":""},
+      {"roll":39,"name":"श्रद्धा लता गणेश राऊत","mother":"लता","marathi":89,"hindi":88,"english":72,"maths":58,"science":88,"sst":64,"tech":""},
+      {"roll":40,"name":"आर्या उज्वला सुभाष बेडके","mother":"उज्वला","marathi":89,"hindi":88,"english":89,"maths":73,"science":97,"sst":89,"tech":""},
+      {"roll":41,"name":"मयुरी योगिता भाऊसाहेब मिसाळ","mother":"योगिता","marathi":94,"hindi":86,"english":88,"maths":77,"science":96,"sst":"Tech","tech":""},
+      {"roll":42,"name":"रितिका कोमल विकास साखरे","mother":"कोमल","marathi":39,"hindi":52,"english":52,"maths":47,"science":53,"sst":41,"tech":""},
+      {"roll":43,"name":"गौरी वैशाली माधव ताटे","mother":"वैशाली","marathi":92,"hindi":84,"english":87,"maths":72,"science":91,"sst":87,"tech":""},
+      {"roll":44,"name":"संतोषी प्रतिभा किसन खेडकर","mother":"प्रतिभा","marathi":54,"hindi":"Ab.","english":50,"maths":44,"science":52,"sst":"Tech","tech":""},
+      {"roll":45,"name":"अक्षरा पुजा अनंत कवाळे","mother":"पुजा","marathi":89,"hindi":88,"english":88,"maths":76,"science":94,"sst":89,"tech":""},
+      {"roll":46,"name":"श्रुती मंगल बळीराम तवार","mother":"मंगल","marathi":78,"hindi":81,"english":72,"maths":77,"science":93,"sst":84,"tech":""},
+      {"roll":47,"name":"कार्तिकी सविता रामभाऊ मोरे","mother":"सविता","marathi":81,"hindi":87,"english":78,"maths":60,"science":84,"sst":76,"tech":""},
+      {"roll":48,"name":"द्रौपदी रेखा बालाजी जाधव","mother":"रेखा","marathi":83,"hindi":85,"english":79,"maths":91,"science":97,"sst":89,"tech":""},
+      {"roll":49,"name":"ऋतुजा आशामती राजाभाऊ लांडगे","mother":"आशामती","marathi":24,"hindi":29,"english":34,"maths":35,"science":44,"sst":46,"tech":""},
+      {"roll":50,"name":"अक्षरा गीता रंगनाथ कणसे","mother":"गीता","marathi":13,"hindi":17,"english":26,"maths":24,"science":21,"sst":38,"tech":""},
+      {"roll":51,"name":"राणी सुरेखा ज्ञानेश्वर भोयर","mother":"सुरेखा","marathi":77,"hindi":76,"english":56,"maths":50,"science":78,"sst":68,"tech":""},
+      {"roll":52,"name":"अनुष्का ज्ञानेश्वरी परमेश्वर जाधव","mother":"ज्ञानेश्वरी","marathi":84,"hindi":82,"english":72,"maths":68,"science":95,"sst":72,"tech":""},
+      {"roll":53,"name":"संस्कृती प्रियका भरत गायके","mother":"प्रियका","marathi":54,"hindi":62,"english":50,"maths":52,"science":65,"sst":58,"tech":""},
+      {"roll":54,"name":"सृष्टि वैशाली किशोर बनकर","mother":"वैशाली","marathi":82,"hindi":78,"english":77,"maths":71,"science":92,"sst":85,"tech":""},
+      {"roll":55,"name":"राणी निर्मला दिलीप मातकर","mother":"निर्मला","marathi":79,"hindi":74,"english":75,"maths":57,"science":48,"sst":78,"tech":""},
+      {"roll":56,"name":"हर्षदा रेखा सोमनाथ पाटील","mother":"रेखा","marathi":96,"hindi":90,"english":88,"maths":81,"science":97,"sst":91,"tech":"","rank":3},
+      {"roll":57,"name":"शितल सोमित्रा रामचंद्र सोनवणे","mother":"सोमित्रा","marathi":92,"hindi":86,"english":76,"maths":71,"science":92,"sst":91,"tech":""}
+    ];
+
+    function normalizeText(str) {
+      if (!str) return "";
+      let s = str.trim().toLowerCase();
+      if (/^[a-z\s]+$/.test(s)) {
+        return s.replace(/\s+/g, '');
+      }
+      const map = {
+        'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au',
+        'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ः':'h','्':'',
+        'क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh',
+        'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+        'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','ळ':'l','व':'v',
+        'श':'sh','ष':'sh','स':'s','ह':'h','क्ष':'ksh','ज्ञ':'dny'
+      };
+      let out = "";
+      for (let ch of s) {
+        if (map[ch] !== undefined) out += map[ch];
+        else if (/[a-z0-9]/.test(ch)) out += ch;
+      }
+      return out;
+    }
+
+    function isMotherMatch(inputMother, actualMother) {
+      const cleanIn = inputMother.trim().toLowerCase();
+      const cleanAct = actualMother.trim().toLowerCase();
+      if (!cleanIn) return false;
+      if (cleanIn === cleanAct) return true;
+      const normIn = normalizeText(cleanIn).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/w/g, 'v').replace(/aa/g, 'a');
+      const normAct = normalizeText(cleanAct).replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/w/g, 'v').replace(/aa/g, 'a');
+      return normIn === normAct;
+    }
+
+    document.getElementById('resultForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const rollVal = parseInt(document.getElementById('rollInput').value, 10);
+      const motherVal = document.getElementById('motherInput').value;
+      const errorBox = document.getElementById('errorBox');
+      const resultSection = document.getElementById('resultSection');
+
+      errorBox.style.display = 'none';
+      resultSection.style.display = 'none';
+
+      const student = STUDENTS_DATA.find(s => s.roll === rollVal);
+
+      if (!student) {
+        errorBox.textContent = "चुकीचा हजेरी क्रमांक! कृपया १ ते ५७ मधील योग्य क्रमांक टाका.";
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (!isMotherMatch(motherVal, student.mother)) {
+        errorBox.textContent = "हजेरी क्रमांक आणि आईचे नाव जुळत नाही. कृपया अचूक नाव टाका.";
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      renderMarksheet(student);
+    });
+
+    function renderMarksheet(s) {
+      document.getElementById('resName').textContent = s.name;
+      document.getElementById('resRoll').textContent = s.roll;
+      document.getElementById('resMother').textContent = s.mother;
+
+      const isTechStudent = (s.sst === "Tech");
+      const hasTechMarks = (typeof s.tech === "number");
+
+      const subjects = [
+        { name: "मराठी (Marathi)", mark: s.marathi },
+        { name: "हिंदी (Hindi)", mark: s.hindi },
+        { name: "इंग्रजी (English)", mark: s.english },
+        { name: "गणित (Mathematics)", mark: s.maths },
+        { name: "विज्ञान आणि तंत्रज्ञान (Science)", mark: s.science }
+      ];
+
+      if (isTechStudent) {
+        subjects.push({
+          name: "तंत्र शिक्षण (Technical Education)",
+          mark: hasTechMarks ? s.tech : "PENDING"
+        });
+      } else {
+        subjects.push({
+          name: "सामाजिक शास्त्र (Social Sciences)",
+          mark: s.sst
+        });
+      }
+
+      const tbody = document.getElementById('marksBody');
+      tbody.innerHTML = "";
+
+      let totalObtained = 0;
+      let maxTotal = 0;
+      let evaluatedSubjectsCount = 0;
+      let failedOrAbCount = 0;
+
+      subjects.forEach(sub => {
+        const tr = document.createElement('tr');
+        let markDisplay = "";
+        let markClass = "";
+        let maxSub = 100;
+        let minSub = 35;
+
+        if (sub.mark === "PENDING") {
+          markDisplay = "गुण प्राप्त नाहीत (Pending)";
+          markClass = "mark-pending";
+          maxSub = "-";
+          minSub = "-";
+        } else if (sub.mark === "Ab.") {
+          markDisplay = "Ab.* (अनुपस्थित)";
+          markClass = "mark-fail";
+          maxTotal += 100;
+          evaluatedSubjectsCount++;
+          failedOrAbCount++;
+        } else {
+          const num = Number(sub.mark);
+          totalObtained += num;
+          maxTotal += 100;
+          evaluatedSubjectsCount++;
+          if (num < 35) {
+            markDisplay = num + "*";
+            markClass = "mark-fail";
+            failedOrAbCount++;
+          } else {
+            markDisplay = num;
+          }
+        }
+
+        tr.innerHTML = `
+          <td>${sub.name}</td>
+          <td>${maxSub}</td>
+          <td>${minSub}</td>
+          <td class="${markClass}">${markDisplay}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalTr = document.createElement('tr');
+      totalTr.className = "total-row";
+      totalTr.innerHTML = `
+        <td>एकूण गुण (Grand Total)</td>
+        <td>${maxTotal}</td>
+        <td>${evaluatedSubjectsCount * 35}</td>
+        <td>${totalObtained}</td>
+      `;
+      tbody.appendChild(totalTr);
+
+      const pct = maxTotal > 0 ? ((totalObtained / maxTotal) * 100).toFixed(2) : "0.00";
+      document.getElementById('resPct').textContent = pct + "%";
+
+      const badge = document.getElementById('resStatusBadge');
+      const minAggregateRequired = evaluatedSubjectsCount * 35;
+
+      if (failedOrAbCount === 0) {
+        badge.textContent = "PASS (उत्तीर्ण)";
+        badge.className = "status-badge status-pass";
+      } else if (failedOrAbCount <= 2 && totalObtained >= minAggregateRequired) {
+        badge.textContent = "PASS WITH ATKT";
+        badge.className = "status-badge status-atkt";
+      } else {
+        badge.textContent = "FAIL (अनुत्तीर्ण)";
+        badge.className = "status-badge status-fail";
+      }
+
+      const noteBox = document.getElementById('noteBox');
+      if (isTechStudent && !hasTechMarks) {
+        noteBox.innerHTML = `
+          * <strong>विशेष नोंद:</strong> 'तंत्र शिक्षण (Tech)' विषयाचे गुण अद्याप प्राप्त झालेले नसल्याने सध्या ५०० पैकी गुण व टक्केवारी दर्शविली आहे.<br>
+          * प्रत्येक विषयात उत्तीर्ण होण्यासाठी किमान ३५ गुण आवश्यक आहेत.
+        `;
+      } else {
+        noteBox.innerHTML = `
+          * प्रत्येक विषयात उत्तीर्ण होण्यासाठी किमान ३५ गुण आवश्यक आहेत.<br>
+          * Ab. = अनुपस्थित (Absent) | * चिन्हांकित गुण ३५ पेक्षा कमी किंवा अनुपस्थित दर्शवतात.
+        `;
+      }
+
+      const congratsBanner = document.getElementById('congratsBanner');
+      const congratsTitle = document.getElementById('congratsTitle');
+      const congratsSub = document.getElementById('congratsSub');
+      if (s.rank && s.rank <= 3) {
+        const rankText = s.rank === 1 ? "प्रथम (१ ला)" : (s.rank === 2 ? "द्वितीय (२ रा)" : "तृतीय (३ रा)");
+        congratsTitle.textContent = `💐 हार्दिक अभिनंदन! वर्गात ${rankText} क्रमांक 💐`;
+        congratsSub.textContent = `प्रथम सत्र परीक्षेत ${pct}% गुणांसह ${rankText} क्रमांक प्राप्त केल्याबद्दल शाळेच्या वतीने मनःपूर्वक अभिनंदन व उज्ज्वल भविष्यासाठी शुभेच्छा!`;
+        congratsBanner.style.display = 'block';
+      } else {
+        congratsBanner.style.display = 'none';
+      }
+
+      const resSec = document.getElementById('resultSection');
+      resSec.style.display = 'block';
+      resSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('resultForm').reset();
+      document.getElementById('errorBox').style.display = 'none';
+      document.getElementById('resultSection').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
