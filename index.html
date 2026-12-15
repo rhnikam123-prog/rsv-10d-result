@@ -155,13 +155,15 @@
     .error-msg {
       display: none;
       margin-top: 14px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       background: var(--fail-bg);
       color: var(--fail-text);
+      border: 1px solid #fca5a5;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
       text-align: center;
+      line-height: 1.6;
     }
 
     .result-card {
@@ -393,6 +395,12 @@
           <div class="hint-text">* मराठीत किंवा इंग्रजीत (English) आईचे पहिले नाव टाकू शकता.</div>
         </div>
 
+        <div class="form-group">
+          <label for="pinInput">खाजगी पिन (Secret PIN)</label>
+          <input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="उदा. 4829" required />
+          <div class="hint-text">* तुमचा ४ अंकी खाजगी पिन टाका.</div>
+        </div>
+
         <div class="btn-row">
           <button type="submit" class="btn btn-primary">निकाल पहा (View Result)</button>
           <button type="button" class="btn btn-secondary" onclick="resetForm()">रिसेट</button>
@@ -465,63 +473,63 @@
 
   <script>
     const STUDENTS_DATA = [
-      {"roll":1,"name":"प्रज्वल शीला मधुकर लोणे","mother":"शीला","marathi":53,"hindi":57,"english":39,"maths":38,"science":57,"sst":59,"tech":""},
-      {"roll":2,"name":"शुभम दीपाली सुनील खरात","mother":"दीपाली","marathi":45,"hindi":58,"english":49,"maths":35,"science":46,"sst":49,"tech":""},
-      {"roll":3,"name":"प्रताप जयश्री प्रकाश सोनकांबळे","mother":"जयश्री","marathi":94,"hindi":88,"english":90,"maths":93,"science":96,"sst":91,"tech":"","rank":2},
-      {"roll":4,"name":"गणेश ज्योती सुनील बोर्डे","mother":"ज्योती","marathi":79,"hindi":86,"english":88,"maths":86,"science":94,"sst":"Tech","tech":80},
-      {"roll":5,"name":"विशाल सुनीता रमेश सोनवणे","mother":"सुनीता","marathi":44,"hindi":46,"english":33,"maths":45,"science":73,"sst":48,"tech":""},
-      {"roll":6,"name":"चेतन आशा हनुमंत पाखरे","mother":"आशा","marathi":47,"hindi":54,"english":46,"maths":54,"science":75,"sst":"Tech","tech":60},
-      {"roll":7,"name":"प्रतिक नंदा गोविंदा पिंपळे","mother":"नंदा","marathi":61,"hindi":77,"english":55,"maths":52,"science":81,"sst":62,"tech":""},
-      {"roll":8,"name":"सुजित कविता सुभाष खरात","mother":"कविता","marathi":56,"hindi":58,"english":43,"maths":48,"science":64,"sst":58,"tech":""},
-      {"roll":9,"name":"आयुष अश्विनी विजय ढोक","mother":"अश्विनी","marathi":59,"hindi":69,"english":53,"maths":59,"science":68,"sst":62,"tech":""},
-      {"roll":10,"name":"जगनकुमार दीपाली तानाजी काळे","mother":"दीपाली","marathi":89,"hindi":86,"english":89,"maths":82,"science":96,"sst":94,"tech":""},
-      {"roll":11,"name":"सारंग जयश्री नवनाथ पगार","mother":"जयश्री","marathi":67,"hindi":67,"english":53,"maths":64,"science":91,"sst":63,"tech":""},
-      {"roll":12,"name":"मयूर लताबाई बाबासाहेब रहाटवाड","mother":"लताबाई","marathi":67,"hindi":79,"english":58,"maths":60,"science":71,"sst":"Tech","tech":62},
-      {"roll":13,"name":"आकाश कल्पना ज्ञानेश्वर फून्दे","mother":"कल्पना","marathi":46,"hindi":55,"english":44,"maths":53,"science":51,"sst":59,"tech":""},
-      {"roll":14,"name":"साई अरुणा रघुनाथ सोनवणे","mother":"अरुणा","marathi":11,"hindi":7,"english":32,"maths":29,"science":29,"sst":22,"tech":""},
-      {"roll":15,"name":"शंतनू सिंधू हनमंत सुरनर","mother":"सिंधू","marathi":35,"hindi":30,"english":33,"maths":29,"science":37,"sst":21,"tech":""},
-      {"roll":16,"name":"कार्तिक स्वाती सुरेश डवले","mother":"स्वाती","marathi":92,"hindi":88,"english":84,"maths":97,"science":97,"sst":98,"tech":"","rank":1},
-      {"roll":17,"name":"गणेश जनाबाई बळवंत लाडे","mother":"जनाबाई","marathi":43,"hindi":39,"english":46,"maths":58,"science":70,"sst":65,"tech":""},
-      {"roll":18,"name":"रोहित मनीषा रमेश गाडेकर","mother":"मनीषा","marathi":45,"hindi":53,"english":47,"maths":57,"science":68,"sst":49,"tech":""},
-      {"roll":19,"name":"आशिष अर्चना गजानन कासार","mother":"अर्चना","marathi":47,"hindi":38,"english":45,"maths":52,"science":50,"sst":43,"tech":""},
-      {"roll":20,"name":"अनमोल रेणूका अमृत सूर्यवंशी","mother":"रेणूका","marathi":38,"hindi":20,"english":24,"maths":31,"science":31,"sst":43,"tech":""},
-      {"roll":21,"name":"रोहित सुनीता अजिनाथ म्हस्के","mother":"सुनीता","marathi":59,"hindi":66,"english":73,"maths":45,"science":76,"sst":69,"tech":""},
-      {"roll":22,"name":"प्रतिक उषा ज्ञानेश्वर ससे","mother":"उषा","marathi":81,"hindi":79,"english":87,"maths":75,"science":96,"sst":90,"tech":""},
-      {"roll":23,"name":"यश कांता नारायण खोमणे","mother":"कांता","marathi":88,"hindi":85,"english":88,"maths":84,"science":88,"sst":90,"tech":""},
-      {"roll":24,"name":"स्वराज अलका विठ्ठल पवार","mother":"अलका","marathi":87,"hindi":85,"english":78,"maths":87,"science":95,"sst":95,"tech":""},
-      {"roll":25,"name":"ओंकार वैशाली दत्तू घायवट","mother":"वैशाली","marathi":50,"hindi":59,"english":61,"maths":42,"science":60,"sst":"Tech","tech":73},
-      {"roll":26,"name":"प्रणव वैशाली विठ्ठल सहाणे","mother":"वैशाली","marathi":33,"hindi":46,"english":51,"maths":45,"science":55,"sst":51,"tech":""},
-      {"roll":27,"name":"कृष्णा स्वप्नाली राजु जाधव","mother":"स्वप्नाली","marathi":67,"hindi":65,"english":53,"maths":60,"science":83,"sst":"Tech","tech":83},
-      {"roll":28,"name":"महेश सीमा योगेश जाधव","mother":"सीमा","marathi":71,"hindi":73,"english":57,"maths":68,"science":86,"sst":"Tech","tech":67},
-      {"roll":29,"name":"कुणाल अर्चना अरुण नळे","mother":"अर्चना","marathi":82,"hindi":73,"english":60,"maths":64,"science":42,"sst":"Ab.","tech":""},
-      {"roll":30,"name":"गौरव सुनीता अजिनाथ वाकळे","mother":"नीता","marathi":37,"hindi":26,"english":28,"maths":40,"science":74,"sst":"Ab.","tech":"","feeHold":true},
-      {"roll":31,"name":"कृष्णा गीता संजय बारगळ","mother":"गीता","marathi":8,"hindi":9,"english":20,"maths":24,"science":21,"sst":12,"tech":""},
-      {"roll":32,"name":"अभिषेक सुरेखा सोमीनाथ राऊत","mother":"सुरेखा","marathi":69,"hindi":55,"english":42,"maths":52,"science":84,"sst":70,"tech":""},
-      {"roll":33,"name":"जुबेर नाजमीन साजिद शेख","mother":"नाजमीन","marathi":63,"hindi":72,"english":49,"maths":60,"science":78,"sst":72,"tech":""},
-      {"roll":34,"name":"उजेर रईसा अनिस शेख","mother":"रईसा","marathi":68,"hindi":79,"english":65,"maths":59,"science":73,"sst":38,"tech":""},
-      {"roll":35,"name":"भक्ती जिजाबाई गजानन कुंभार","mother":"जिजाबाई","marathi":35,"hindi":27,"english":20,"maths":28,"science":29,"sst":43,"tech":""},
-      {"roll":36,"name":"आकांशा आशा व्यंकटी गोठणकर","mother":"आशा","marathi":79,"hindi":78,"english":71,"maths":66,"science":87,"sst":76,"tech":""},
-      {"roll":37,"name":"श्रावणी अनिता अन्सीराम पांचाळ","mother":"अनिता","marathi":69,"hindi":67,"english":67,"maths":49,"science":79,"sst":67,"tech":""},
-      {"roll":38,"name":"साक्षी सुनीता प्रफ्फूल चौधरी","mother":"सुनीता","marathi":88,"hindi":78,"english":83,"maths":71,"science":95,"sst":87,"tech":""},
-      {"roll":39,"name":"श्रद्धा लता गणेश राऊत","mother":"लता","marathi":89,"hindi":88,"english":72,"maths":58,"science":88,"sst":64,"tech":""},
-      {"roll":40,"name":"आर्या उज्वला सुभाष बेडके","mother":"उज्वला","marathi":89,"hindi":88,"english":89,"maths":73,"science":97,"sst":89,"tech":""},
-      {"roll":41,"name":"मयुरी योगिता भाऊसाहेब मिसाळ","mother":"योगिता","marathi":94,"hindi":86,"english":88,"maths":77,"science":96,"sst":"Tech","tech":80},
-      {"roll":42,"name":"रितिका कोमल विकास साखरे","mother":"कोमल","marathi":39,"hindi":52,"english":52,"maths":47,"science":53,"sst":41,"tech":""},
-      {"roll":43,"name":"गौरी वैशाली माधव ताटे","mother":"वैशाली","marathi":92,"hindi":84,"english":87,"maths":72,"science":91,"sst":87,"tech":""},
-      {"roll":44,"name":"संतोषी प्रतिभा किसन खेडकर","mother":"प्रतिभा","marathi":54,"hindi":"Ab.","english":50,"maths":44,"science":52,"sst":"Tech","tech":55},
-      {"roll":45,"name":"अक्षरा पुजा अनंत कवाळे","mother":"पुजा","marathi":89,"hindi":88,"english":88,"maths":76,"science":94,"sst":89,"tech":""},
-      {"roll":46,"name":"श्रुती मंगल बळीराम तवार","mother":"मंगल","marathi":78,"hindi":82,"english":72,"maths":77,"science":93,"sst":84,"tech":""},
-      {"roll":47,"name":"कार्तिकी सविता रामभाऊ मोरे","mother":"सविता","marathi":81,"hindi":87,"english":78,"maths":60,"science":84,"sst":77,"tech":""},
-      {"roll":48,"name":"द्रौपदी रेखा बालाजी जाधव","mother":"रेखा","marathi":83,"hindi":85,"english":79,"maths":91,"science":97,"sst":89,"tech":""},
-      {"roll":49,"name":"ऋतुजा आशामती राजाभाऊ लांडगे","mother":"आशामती","marathi":24,"hindi":29,"english":34,"maths":35,"science":44,"sst":46,"tech":""},
-      {"roll":50,"name":"अक्षरा गीता रंगनाथ कणसे","mother":"गीता","marathi":13,"hindi":17,"english":26,"maths":24,"science":21,"sst":38,"tech":""},
-      {"roll":51,"name":"राणी सुरेखा ज्ञानेश्वर भोयर","mother":"सुरेखा","marathi":77,"hindi":76,"english":56,"maths":50,"science":78,"sst":68,"tech":""},
-      {"roll":52,"name":"अनुष्का ज्ञानेश्वरी परमेश्वर जाधव","mother":"ज्ञानेश्वरी","marathi":84,"hindi":82,"english":72,"maths":68,"science":95,"sst":72,"tech":""},
-      {"roll":53,"name":"संस्कृती प्रियका भरत गायके","mother":"प्रियका","marathi":54,"hindi":62,"english":50,"maths":52,"science":65,"sst":58,"tech":"","feeHold":true},
-      {"roll":54,"name":"सृष्टि वैशाली किशोर बनकर","mother":"वैशाली","marathi":82,"hindi":78,"english":77,"maths":71,"science":92,"sst":85,"tech":""},
-      {"roll":55,"name":"राणी निर्मला दिलीप मातकर","mother":"निर्मला","marathi":79,"hindi":74,"english":75,"maths":57,"science":48,"sst":78,"tech":""},
-      {"roll":56,"name":"हर्षदा रेखा सोमनाथ पाटील","mother":"रेखा","marathi":96,"hindi":91,"english":90,"maths":81,"science":97,"sst":93,"tech":"","rank":3},
-      {"roll":57,"name":"शितल सोमित्रा रामचंद्र सोनवणे","mother":"सोमित्रा","marathi":92,"hindi":86,"english":76,"maths":71,"science":92,"sst":91,"tech":""}
+      {"roll":1,"name":"प्रज्वल शीला मधुकर लोणे","mother":"शीला","marathi":53,"hindi":57,"english":39,"maths":38,"science":57,"sst":59,"tech":"","pin":"4829"},
+      {"roll":2,"name":"शुभम दीपाली सुनील खरात","mother":"दीपाली","marathi":45,"hindi":58,"english":49,"maths":35,"science":46,"sst":49,"tech":"","pin":"7315"},
+      {"roll":3,"name":"प्रताप जयश्री प्रकाश सोनकांबळे","mother":"जयश्री","marathi":94,"hindi":88,"english":90,"maths":93,"science":96,"sst":92,"tech":"","rank":2,"pin":"2964"},
+      {"roll":4,"name":"गणेश ज्योती सुनील बोर्डे","mother":"ज्योती","marathi":79,"hindi":86,"english":88,"maths":86,"science":94,"sst":"Tech","tech":80,"pin":"8150"},
+      {"roll":5,"name":"विशाल सुनीता रमेश सोनवणे","mother":"सुनीता","marathi":44,"hindi":46,"english":33,"maths":45,"science":73,"sst":48,"tech":"","pin":"3647"},
+      {"roll":6,"name":"चेतन आशा हनुमंत पाखरे","mother":"आशा","marathi":47,"hindi":54,"english":46,"maths":54,"science":75,"sst":"Tech","tech":60,"pin":"9023"},
+      {"roll":7,"name":"प्रतिक नंदा गोविंदा पिंपळे","mother":"नंदा","marathi":61,"hindi":77,"english":55,"maths":52,"science":81,"sst":62,"tech":"","pin":"5418"},
+      {"roll":8,"name":"सुजित कविता सुभाष खरात","mother":"कविता","marathi":56,"hindi":58,"english":43,"maths":48,"science":64,"sst":58,"tech":"","pin":"6792"},
+      {"roll":9,"name":"आयुष अश्विनी विजय ढोक","mother":"अश्विनी","marathi":59,"hindi":69,"english":53,"maths":59,"science":68,"sst":62,"tech":"","pin":"1386"},
+      {"roll":10,"name":"जगनकुमार दीपाली तानाजी काळे","mother":"दीपाली","marathi":89,"hindi":86,"english":89,"maths":82,"science":96,"sst":93,"tech":"","pin":"4571"},
+      {"roll":11,"name":"सारंग जयश्री नवनाथ पगार","mother":"जयश्री","marathi":67,"hindi":67,"english":53,"maths":64,"science":91,"sst":63,"tech":"","pin":"8204"},
+      {"roll":12,"name":"मयूर लताबाई बाबासाहेब रहाटवाड","mother":"लताबाई","marathi":67,"hindi":79,"english":58,"maths":60,"science":71,"sst":"Tech","tech":62,"pin":"3918"},
+      {"roll":13,"name":"आकाश कल्पना ज्ञानेश्वर फून्दे","mother":"कल्पना","marathi":46,"hindi":55,"english":44,"maths":53,"science":51,"sst":59,"tech":"","pin":"7652"},
+      {"roll":14,"name":"साई अरुणा रघुनाथ सोनवणे","mother":"अरुणा","marathi":11,"hindi":7,"english":32,"maths":29,"science":29,"sst":22,"tech":"","pin":"2149"},
+      {"roll":15,"name":"शंतनू सिंधू हनमंत सुरनर","mother":"सिंधू","marathi":35,"hindi":30,"english":33,"maths":29,"science":37,"sst":21,"tech":"","pin":"6830"},
+      {"roll":16,"name":"कार्तिक स्वाती सुरेश डवले","mother":"स्वाती","marathi":92,"hindi":88,"english":84,"maths":97,"science":97,"sst":98,"tech":"","rank":1,"pin":"5097"},
+      {"roll":17,"name":"गणेश जनाबाई बळवंत लाडे","mother":"जनाबाई","marathi":43,"hindi":39,"english":46,"maths":58,"science":70,"sst":65,"tech":"","pin":"9412"},
+      {"roll":18,"name":"रोहित मनीषा रमेश गाडेकर","mother":"मनीषा","marathi":45,"hindi":53,"english":47,"maths":57,"science":68,"sst":49,"tech":"","pin":"1765"},
+      {"roll":19,"name":"आशिष अर्चना गजानन कासार","mother":"अर्चना","marathi":47,"hindi":38,"english":45,"maths":52,"science":50,"sst":43,"tech":"","pin":"8329"},
+      {"roll":20,"name":"अनमोल रेणूका अमृत सूर्यवंशी","mother":"रेणूका","marathi":38,"hindi":20,"english":24,"maths":31,"science":31,"sst":43,"tech":"","pin":"4605"},
+      {"roll":21,"name":"रोहित सुनीता अजिनाथ म्हस्के","mother":"सुनीता","marathi":59,"hindi":66,"english":73,"maths":45,"science":76,"sst":69,"tech":"","pin":"7284"},
+      {"roll":22,"name":"प्रतिक उषा ज्ञानेश्वर ससे","mother":"उषा","marathi":81,"hindi":79,"english":87,"maths":75,"science":96,"sst":90,"tech":"","pin":"3519"},
+      {"roll":23,"name":"यश कांता नारायण खोमणे","mother":"कांता","marathi":88,"hindi":85,"english":88,"maths":84,"science":88,"sst":90,"tech":"","pin":"6941"},
+      {"roll":24,"name":"स्वराज अलका विठ्ठल पवार","mother":"अलका","marathi":87,"hindi":85,"english":78,"maths":87,"science":95,"sst":95,"tech":"","pin":"2876"},
+      {"roll":25,"name":"ओंकार वैशाली दत्तू घायवट","mother":"वैशाली","marathi":50,"hindi":59,"english":61,"maths":42,"science":60,"sst":"Tech","tech":73,"pin":"5368"},
+      {"roll":26,"name":"प्रणव वैशाली विठ्ठल सहाणे","mother":"वैशाली","marathi":33,"hindi":46,"english":51,"maths":45,"science":55,"sst":51,"tech":"","pin":"9104"},
+      {"roll":27,"name":"कृष्णा स्वप्नाली राजु जाधव","mother":"स्वप्नाली","marathi":67,"hindi":65,"english":53,"maths":60,"science":83,"sst":"Tech","tech":83,"pin":"1643"},
+      {"roll":28,"name":"महेश सीमा योगेश जाधव","mother":"सीमा","marathi":71,"hindi":73,"english":57,"maths":68,"science":86,"sst":"Tech","tech":67,"pin":"7890"},
+      {"roll":29,"name":"कुणाल अर्चना अरुण नळे","mother":"अर्चना","marathi":82,"hindi":73,"english":60,"maths":64,"science":42,"sst":"Ab.","tech":"","pin":"3275"},
+      {"roll":30,"name":"गौरव सुनीता अजिनाथ वाकळे","mother":"सुनीता","marathi":37,"hindi":26,"english":28,"maths":40,"science":74,"sst":"Ab.","tech":"","pin":"5914"},
+      {"roll":31,"name":"कृष्णा गीता संजय बारगळ","mother":"गीता","marathi":8,"hindi":9,"english":20,"maths":24,"science":21,"sst":12,"tech":"","pin":"8462"},
+      {"roll":32,"name":"अभिषेक सुरेखा सोमीनाथ राऊत","mother":"सुरेखा","marathi":69,"hindi":55,"english":42,"maths":52,"science":84,"sst":70,"tech":"","pin":"1739"},
+      {"roll":33,"name":"जुबेर नाजमीन साजिद शेख","mother":"नाजमीन","marathi":63,"hindi":72,"english":49,"maths":60,"science":78,"sst":72,"tech":"","pin":"6208"},
+      {"roll":34,"name":"उजेर रईसा अनिस शेख","mother":"रईसा","marathi":68,"hindi":79,"english":65,"maths":59,"science":73,"sst":38,"tech":"","pin":"9351"},
+      {"roll":35,"name":"भक्ती जिजाबाई गजानन कुंभार","mother":"जिजाबाई","marathi":35,"hindi":27,"english":20,"maths":28,"science":29,"sst":43,"tech":"","pin":"4085"},
+      {"roll":36,"name":"आकांशा आशा व्यंकटी गोठणकर","mother":"आशा","marathi":79,"hindi":78,"english":71,"maths":66,"science":87,"sst":76,"tech":"","pin":"7619"},
+      {"roll":37,"name":"श्रावणी अनिता अन्सीराम पांचाळ","mother":"अनिता","marathi":69,"hindi":67,"english":67,"maths":49,"science":79,"sst":67,"tech":"","pin":"2594"},
+      {"roll":38,"name":"साक्षी सुनीता प्रफ्फूल चौधरी","mother":"सुनीता","marathi":88,"hindi":78,"english":83,"maths":71,"science":95,"sst":87,"tech":"","pin":"8927"},
+      {"roll":39,"name":"श्रद्धा लता गणेश राऊत","mother":"लता","marathi":89,"hindi":88,"english":72,"maths":58,"science":88,"sst":64,"tech":"","pin":"3146"},
+      {"roll":40,"name":"आर्या उज्वला सुभाष बेडके","mother":"उज्वला","marathi":89,"hindi":88,"english":89,"maths":73,"science":97,"sst":89,"tech":"","pin":"6873"},
+      {"roll":41,"name":"मयुरी योगिता भाऊसाहेब मिसाळ","mother":"योगिता","marathi":94,"hindi":86,"english":88,"maths":77,"science":96,"sst":"Tech","tech":80,"pin":"5209"},
+      {"roll":42,"name":"रितिका कोमल विकास साखरे","mother":"कोमल","marathi":39,"hindi":52,"english":52,"maths":47,"science":53,"sst":41,"tech":"","pin":"9460"},
+      {"roll":43,"name":"गौरी वैशाली माधव ताटे","mother":"वैशाली","marathi":92,"hindi":84,"english":87,"maths":72,"science":91,"sst":87,"tech":"","pin":"1835"},
+      {"roll":44,"name":"संतोषी प्रतिभा किसन खेडकर","mother":"प्रतिभा","marathi":54,"hindi":"Ab.","english":50,"maths":44,"science":52,"sst":"Tech","tech":55,"pin":"7052"},
+      {"roll":45,"name":"अक्षरा पुजा अनंत कवाळे","mother":"पुजा","marathi":89,"hindi":88,"english":88,"maths":76,"science":94,"sst":89,"tech":"","pin":"4398"},
+      {"roll":46,"name":"श्रुती मंगल बळीराम तवार","mother":"मंगल","marathi":78,"hindi":81,"english":72,"maths":77,"science":93,"sst":84,"tech":"","pin":"8614"},
+      {"roll":47,"name":"कार्तिकी सविता रामभाऊ मोरे","mother":"सविता","marathi":81,"hindi":87,"english":78,"maths":60,"science":84,"sst":76,"tech":"","pin":"2751"},
+      {"roll":48,"name":"द्रौपदी रेखा बालाजी जाधव","mother":"रेखा","marathi":83,"hindi":85,"english":79,"maths":91,"science":97,"sst":89,"tech":"","pin":"6489"},
+      {"roll":49,"name":"ऋतुजा आशामती राजाभाऊ लांडगे","mother":"आशामती","marathi":24,"hindi":29,"english":34,"maths":35,"science":44,"sst":46,"tech":"","pin":"3920"},
+      {"roll":50,"name":"अक्षरा गीता रंगनाथ कणसे","mother":"गीता","marathi":13,"hindi":17,"english":26,"maths":24,"science":21,"sst":38,"tech":"","pin":"5763"},
+      {"roll":51,"name":"राणी सुरेखा ज्ञानेश्वर भोयर","mother":"सुरेखा","marathi":77,"hindi":76,"english":56,"maths":50,"science":78,"sst":68,"tech":"","pin":"9147"},
+      {"roll":52,"name":"अनुष्का ज्ञानेश्वरी परमेश्वर जाधव","mother":"ज्ञानेश्वरी","marathi":84,"hindi":82,"english":72,"maths":68,"science":95,"sst":72,"tech":"","pin":"1286"},
+      {"roll":53,"name":"संस्कृती प्रियका भरत गायके","mother":"प्रियका","marathi":54,"hindi":62,"english":50,"maths":52,"science":65,"sst":58,"tech":"","pin":"7530"},
+      {"roll":54,"name":"सृष्टि वैशाली किशोर बनकर","mother":"वैशाली","marathi":82,"hindi":78,"english":77,"maths":71,"science":92,"sst":85,"tech":"","pin":"4812"},
+      {"roll":55,"name":"राणी निर्मला दिलीप मातकर","mother":"निर्मला","marathi":79,"hindi":74,"english":75,"maths":57,"science":48,"sst":78,"tech":"","pin":"8095"},
+      {"roll":56,"name":"हर्षदा रेखा सोमनाथ पाटील","mother":"रेखा","marathi":96,"hindi":90,"english":88,"maths":81,"science":97,"sst":91,"tech":"","rank":3,"pin":"2368"},
+      {"roll":57,"name":"शितल सोमित्रा रामचंद्र सोनवणे","mother":"सोमित्रा","marathi":92,"hindi":86,"english":76,"maths":71,"science":92,"sst":91,"tech":"","pin":"6714"}
     ];
 
     function normalizeText(str) {
@@ -560,6 +568,7 @@
       e.preventDefault();
       const rollVal = parseInt(document.getElementById('rollInput').value, 10);
       const motherVal = document.getElementById('motherInput').value;
+      const pinVal = document.getElementById('pinInput').value.trim();
       const errorBox = document.getElementById('errorBox');
       const resultSection = document.getElementById('resultSection');
 
@@ -576,6 +585,12 @@
 
       if (!isMotherMatch(motherVal, student.mother)) {
         errorBox.textContent = "हजेरी क्रमांक आणि आईचे नाव जुळत नाही. कृपया अचूक नाव टाका.";
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (!pinVal || pinVal !== String(student.pin)) {
+        errorBox.textContent = "चुकीचा पिन! कृपया तुमचा ४ अंकी खाजगी पिन अचूक टाका.";
         errorBox.style.display = 'block';
         return;
       }
