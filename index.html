@@ -313,7 +313,7 @@
     }
 
     .result-footer {
-      padding: 16px 18px;
+      padding: 16px 18px 8px;
       background: #f8fafc;
       border-top: 1px solid var(--border);
       display: flex;
@@ -339,6 +339,34 @@
     .status-pass { background: var(--pass-bg); color: var(--pass-text); border: 1px solid #86efac; }
     .status-atkt { background: var(--atkt-bg); color: var(--atkt-text); border: 1px solid #fcd34d; }
     .status-fail { background: var(--fail-bg); color: var(--fail-text); border: 1px solid #fca5a5; }
+
+    .signature-row {
+      display: flex;
+      justify-content: flex-end;
+      padding: 8px 18px 4px;
+      background: #f8fafc;
+    }
+
+    .signature-box {
+      text-align: center;
+      min-width: 150px;
+    }
+
+    .signature-box img {
+      max-height: 46px;
+      width: auto;
+      display: block;
+      margin: 0 auto 4px;
+      object-fit: contain;
+    }
+
+    .signature-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e293b;
+      border-top: 1px solid #94a3b8;
+      padding-top: 3px;
+    }
 
     .note-box {
       padding: 10px 18px 16px;
@@ -457,6 +485,13 @@
       <div class="result-footer">
         <div class="pct-box">टक्केवारी (Percentage): <span id="resPct">0%</span></div>
         <div id="resStatusBadge" class="status-badge">PASS</div>
+      </div>
+
+      <div class="signature-row">
+        <div class="signature-box">
+          <img src="sign.jpg" alt="वर्गशिक्षक स्वाक्षरी" />
+          <div class="signature-label">वर्गशिक्षक स्वाक्षरी</div>
+        </div>
       </div>
 
       <div class="note-box" id="noteBox">
